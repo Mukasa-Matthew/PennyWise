@@ -66,7 +66,7 @@ function GoalDetailsPage() {
       return
     }
     if (paymentMethod === 'mobile-money' && !/^\+[1-9]\d{7,14}$/.test(phone)) {
-      setFormError('Enter a valid international phone number, including its calling code (for example, +254 712 345678).')
+      setFormError('Enter a valid international phone number, including its calling code (for example, +256 772 345678).')
       return
     }
 
@@ -134,8 +134,8 @@ function GoalDetailsPage() {
           {goalTransactions.length ? goalTransactions.map((transaction) => (
             <article className="transaction-row detail-transaction" key={transaction.id}>
               <span className={`transaction-mark ${transaction.type === 'Withdrawal' ? 'is-withdrawal' : ''}`} aria-hidden="true">{transaction.type === 'Deposit' ? <ArrowDownLeft size={18} /> : <ArrowUpRight size={18} />}</span>
-              <div className="transaction-name"><strong>{transaction.description}</strong><span>{transaction.method}</span></div>
-              <time>{transaction.date}</time><strong className={`transaction-amount ${transaction.type === 'Withdrawal' ? 'is-withdrawal' : ''}`}>{transaction.type === 'Deposit' ? '+' : '-'}{formatCurrency(transaction.amount, demoUser.preferredCurrency)}</strong>
+              <div className="transaction-name"><strong>{transaction.description}</strong><span>{transaction.method} · <time>{transaction.date}</time></span></div>
+              <strong className={`transaction-amount ${transaction.type === 'Withdrawal' ? 'is-withdrawal' : ''}`}>{transaction.type === 'Deposit' ? '+' : '-'}{formatCurrency(transaction.amount, demoUser.preferredCurrency)}</strong>
             </article>
           )) : <p className="empty-transactions">No demonstration transactions for this goal.</p>}
         </div>
@@ -148,9 +148,9 @@ function GoalDetailsPage() {
               <div className="goal-success" role="status"><span aria-hidden="true">✓</span><h3>Deposit simulated</h3><p>No money was moved and your goal balance has not changed.</p><button className="submit-button" type="button" onClick={closeDeposit}>Done</button></div>
             ) : (
               <form className="goal-form" onSubmit={handleDeposit} noValidate>
-                <label className="field"><span>Amount</span><input name="amount" type="number" min="0.01" max={remaining} step="0.01" inputMode="decimal" required /></label>
+                <label className="field"><span>Amount ({demoUser.preferredCurrency})</span><input name="amount" type="number" min="500" max={remaining} step="500" inputMode="numeric" placeholder="e.g. 50000" required /></label>
                 <label className="field"><span>Payment method</span><select name="paymentMethod" value={paymentMethod} onChange={(event) => setPaymentMethod(event.target.value)} required><option value="">Select a demonstration method</option><option value="mobile-money">Mobile Money</option><option value="bank-transfer">Bank transfer</option></select></label>
-                {paymentMethod === 'mobile-money' && <label className="field"><span>Mobile Money phone number</span><input name="phone" type="tel" inputMode="tel" placeholder="+254 712 345678" required /></label>}
+                {paymentMethod === 'mobile-money' && <label className="field"><span>Mobile Money phone number</span><input name="phone" type="tel" inputMode="tel" placeholder="+256 772 345678" required /></label>}
                 {formError && <p className="form-error" role="alert">{formError}</p>}
                 <p className="simulation-note">Demonstration only. This form will not initiate a real payment.</p>
                 <div className="modal-actions"><button className="cancel-button" type="button" onClick={closeDeposit}>Cancel</button><button className="submit-button" type="submit">Continue</button></div>
@@ -166,7 +166,7 @@ function GoalDetailsPage() {
               <div className="goal-success withdrawal-success" role="status"><span aria-hidden="true">✓</span><h3>Withdrawal simulated</h3><p>No money was moved, and neither your goal balance nor transaction history has changed.</p><button className="submit-button" type="button" onClick={closeWithdrawal}>Done</button></div>
             ) : (
               <form className="goal-form" onSubmit={handleWithdrawal} noValidate>
-                <label className={`field ${withdrawalErrors.amount ? 'has-error' : ''}`}><span>Withdrawal amount</span><input name="withdrawalAmount" type="number" min="0.01" max={goal.saved} step="0.01" inputMode="decimal" aria-describedby={withdrawalErrors.amount ? 'withdrawal-amount-error' : undefined} required />{withdrawalErrors.amount && <small className="field-error" id="withdrawal-amount-error">{withdrawalErrors.amount}</small>}</label>
+                <label className={`field ${withdrawalErrors.amount ? 'has-error' : ''}`}><span>Withdrawal amount ({demoUser.preferredCurrency})</span><input name="withdrawalAmount" type="number" min="500" max={goal.saved} step="500" inputMode="numeric" placeholder="e.g. 100000" aria-describedby={withdrawalErrors.amount ? 'withdrawal-amount-error' : undefined} required />{withdrawalErrors.amount && <small className="field-error" id="withdrawal-amount-error">{withdrawalErrors.amount}</small>}</label>
                 <label className={`field ${withdrawalErrors.method ? 'has-error' : ''}`}><span>Payout method</span><select name="payoutMethod" value={payoutMethod} onChange={(event) => { setPayoutMethod(event.target.value); setWithdrawalErrors({}) }} required><option value="">Select a demonstration method</option><option value="mobile-money">Mobile Money</option><option value="bank-account">Bank Account</option></select>{withdrawalErrors.method && <small className="field-error">{withdrawalErrors.method}</small>}</label>
 
                 {payoutMethod === 'mobile-money' && (

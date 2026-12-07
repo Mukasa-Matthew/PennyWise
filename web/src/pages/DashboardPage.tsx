@@ -5,7 +5,7 @@ import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YA
 import DashboardLayout from '../layouts/DashboardLayout'
 import { dashboardSummaryDemo, recentTransactionsDemo, savingsActivityDemo, savingsGoalsDemo } from '../data/dashboardDemoData'
 import { demoUser } from '../data/demoUser'
-import { formatCurrency } from '../utils/currency'
+import { formatCompactNumber, formatCurrency } from '../utils/currency'
 import CreateGoalModal from '../components/CreateGoalModal'
 import ProgressBar from '../components/ui/ProgressBar'
 
@@ -47,7 +47,7 @@ function DashboardPage() {
         <article className="total-savings-card">
           <div className="summary-card-label"><span>Total savings</span><WalletCards size={22} /></div>
           <strong>{formatCurrency(dashboardSummaryDemo.totalSaved, demoUser.preferredCurrency)}</strong>
-          <p><span>+14.2%</span> compared with last month</p>
+          <p><span>+14.8%</span> compared with last month</p>
           <small>Across {dashboardSummaryDemo.activeGoals} active goals</small>
         </article>
         <div className="supporting-metrics">
@@ -66,7 +66,7 @@ function DashboardPage() {
                 <defs><linearGradient id="savingsFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="var(--chart-fill-from)" /><stop offset="100%" stopColor="var(--chart-fill-to)" /></linearGradient></defs>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--chart-grid)" />
                 <XAxis dataKey="month" axisLine={false} tickLine={false} tickMargin={8} tick={{ fill: 'var(--chart-axis)', fontSize: 12 }} />
-                <YAxis axisLine={false} tickLine={false} width={48} tick={{ fill: 'var(--chart-axis)', fontSize: 12 }} tickFormatter={(value) => new Intl.NumberFormat(undefined, { notation: 'compact' }).format(value)} />
+                <YAxis axisLine={false} tickLine={false} width={48} tick={{ fill: 'var(--chart-axis)', fontSize: 12 }} tickFormatter={(value: number) => formatCompactNumber(value)} />
                 <Tooltip cursor={{ stroke: 'var(--chart-grid)', strokeWidth: 1 }} content={<SavingsTooltip />} />
                 <Area type="monotone" dataKey="saved" stroke="var(--chart-line)" strokeWidth={2.5} fill="url(#savingsFill)" activeDot={{ r: 4, strokeWidth: 2, stroke: 'var(--surface)' }} />
               </AreaChart>

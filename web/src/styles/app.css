@@ -357,6 +357,7 @@
 }
 
 .total-savings-card {
+  container-type: inline-size;
   display: flex;
   min-height: 12rem;
   flex-direction: column;
@@ -380,9 +381,11 @@
 
 .total-savings-card > strong {
   display: block;
-  overflow-wrap: anywhere;
   margin: auto 0 var(--space-2);
-  font-size: clamp(2rem, 3.4vw, 2.75rem);
+  /* Sized to the card, so long UGX balances stay on one line. */
+  font-size: clamp(1.5rem, 11cqi, 2.75rem);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
   font-weight: 600;
   letter-spacing: -0.04em;
   line-height: 1;
@@ -696,13 +699,11 @@
   margin-left: auto;
 }
 
-.detail-transaction time {
-  margin-left: auto;
-}
-
 .detail-transaction .transaction-amount {
-  min-width: 5.5rem;
+  margin-left: auto;
+  white-space: nowrap;
   text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 
 /* --------------------------------------------------------------------------
@@ -886,7 +887,9 @@
 
 .detail-progress-copy strong {
   color: #fff;
-  font-size: var(--text-xl);
+  font-size: clamp(1.0625rem, 4.8vw, var(--text-xl));
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
   font-weight: 600;
   letter-spacing: var(--tracking-tight);
 }

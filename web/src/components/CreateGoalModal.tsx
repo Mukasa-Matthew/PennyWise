@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import Modal from './ui/Modal'
+import { demoUser } from '../data/demoUser'
 
 type CreateGoalModalProps = {
   onClose: () => void
@@ -28,7 +29,7 @@ function CreateGoalModal({ onClose }: CreateGoalModalProps) {
           <form className="goal-form" onSubmit={handleSubmit}>
             <label className="field"><span>Goal name</span><input name="goalName" type="text" minLength={2} required /></label>
             <div className="field-grid">
-              <label className="field"><span>Target amount</span><input name="targetAmount" type="number" min="1" step="0.01" required /></label>
+              <label className="field"><span>Target amount ({demoUser.preferredCurrency})</span><input name="targetAmount" type="number" min="1000" step="1000" inputMode="numeric" placeholder="e.g. 2000000" required /></label>
               <label className="field"><span>Target date</span><input name="targetDate" type="date" required /></label>
             </div>
             <label className="field"><span>Description <small>(optional)</small></span><textarea name="description" rows={3} maxLength={180} /></label>

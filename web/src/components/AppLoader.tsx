@@ -1,3 +1,5 @@
+import BrandMark from './BrandMark'
+
 type AppLoaderProps = {
   label?: string
 }
@@ -6,7 +8,7 @@ function AppLoader({ label = 'Loading PennyWise…' }: AppLoaderProps) {
   return (
     <div className="app-loader" role="status" aria-live="polite" aria-label={label}>
       <div className="app-loader-brand" aria-hidden="true">
-        <span className="app-loader-mark">G</span>
+        <span className="app-loader-mark"><BrandMark size={22} /></span>
         <span>PennyWise</span>
       </div>
       <div className="app-loader-status" aria-hidden="true">

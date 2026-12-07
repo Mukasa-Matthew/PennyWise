@@ -6,8 +6,8 @@ import { currencies } from '../data/currencies'
 
 function RegisterPage() {
   const [showPassword, setShowPassword] = useState(false)
-  const [countryName, setCountryName] = useState('')
-  const [callingCode, setCallingCode] = useState('+1')
+  const [countryName, setCountryName] = useState('Uganda')
+  const [callingCode, setCallingCode] = useState('+256')
   const [formError, setFormError] = useState('')
   const [submitted, setSubmitted] = useState(false)
 
@@ -53,9 +53,9 @@ function RegisterPage() {
               </div>
               <div className="field-grid">
                 <label className="field"><span>Country</span><input list="country-options" name="country" value={countryName} onChange={(event) => selectCountry(event.target.value)} placeholder="Search for a country" autoComplete="country-name" required /><datalist id="country-options">{countries.map((country) => <option value={country.name} key={country.code}>{country.code} · {country.callingCode}</option>)}</datalist></label>
-                <label className="field"><span>Preferred currency</span><select name="currency" defaultValue="" required><option value="" disabled>Select a currency</option>{currencies.map((currency) => <option value={currency.code} key={currency.code}>{currency.code} — {currency.name}</option>)}</select></label>
+                <label className="field"><span>Preferred currency</span><select name="currency" defaultValue="UGX" required><option value="" disabled>Select a currency</option>{currencies.map((currency) => <option value={currency.code} key={currency.code}>{currency.code} — {currency.name}</option>)}</select></label>
               </div>
-              <label className="field"><span>Phone number</span><span className="international-phone"><select name="callingCode" value={callingCode} onChange={(event) => setCallingCode(event.target.value)} aria-label="International calling code">{countries.map((country) => <option value={country.callingCode} key={country.code}>{country.callingCode} · {country.code}</option>)}</select><input type="tel" name="phone" inputMode="tel" autoComplete="tel-national" placeholder="Local phone number" required /></span></label>
+              <label className="field"><span>Phone number</span><span className="international-phone"><select name="callingCode" value={callingCode} onChange={(event) => setCallingCode(event.target.value)} aria-label="International calling code">{countries.map((country) => <option value={country.callingCode} key={country.code}>{country.callingCode} · {country.code}</option>)}</select><input type="tel" name="phone" inputMode="tel" autoComplete="tel-national" placeholder="772 345678" required /></span></label>
               <div className="field-grid">
                 <label className="field"><span>Password</span><span className="password-input"><input type={showPassword ? 'text' : 'password'} name="password" autoComplete="new-password" minLength={8} required /><button type="button" onClick={() => setShowPassword((visible) => !visible)}>{showPassword ? 'Hide' : 'Show'}</button></span></label>
                 <label className="field"><span>Confirm password</span><input type={showPassword ? 'text' : 'password'} name="confirmPassword" autoComplete="new-password" minLength={8} required /></label>

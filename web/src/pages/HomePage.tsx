@@ -26,7 +26,7 @@ function HomePage() {
           </div>
           <div className="hero-assurances" aria-label="PennyWise benefits">
             <span><strong>✓</strong> Goal-led planning</span>
-            <span><strong>✓</strong> International currencies</span>
+            <span><strong>✓</strong> Saved in Uganda shillings</span>
             <span><strong>✓</strong> Clear progress tracking</span>
           </div>
         </div>
@@ -35,7 +35,7 @@ function HomePage() {
             <div><p className="preview-label">Your next goal</p><h2>Dream holiday</h2></div>
             <span className="goal-icon" aria-hidden="true">✦</span>
           </div>
-          <div className="amount-row"><p><strong>{formatCurrency(3240, demoUser.preferredCurrency)}</strong> saved</p><p>{formatCurrency(5000, demoUser.preferredCurrency)} goal</p></div>
+          <div className="amount-row"><p><strong>{formatCurrency(3250000, demoUser.preferredCurrency)}</strong> saved</p><p>{formatCurrency(5000000, demoUser.preferredCurrency)} goal</p></div>
           <ProgressBar value={65} label="65% saved" size="large" />
           <div className="progress-note"><span>65% complete</span><span>Keep going!</span></div>
         </div>
@@ -50,7 +50,7 @@ function HomePage() {
         <div className="feature-grid">
           <article><span aria-hidden="true">◎</span><h3>Focused goals</h3><p>Create clear targets, follow progress, and always know what remains.</p></article>
           <article><span aria-hidden="true">↗</span><h3>Useful insights</h3><p>See recent activity and savings summaries in one calm, organized workspace.</p></article>
-          <article><span aria-hidden="true">⇄</span><h3>International ready</h3><p>Choose your country and preferred currency independently as your plans evolve.</p></article>
+          <article><span aria-hidden="true">⇄</span><h3>Mobile Money friendly</h3><p>Save in UGX and top up your goals with MTN MoMo, Airtel Money, or a bank transfer.</p></article>
         </div>
       </section>
 

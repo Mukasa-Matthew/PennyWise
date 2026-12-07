@@ -10,7 +10,7 @@ import { ArrowLeftRight, TrendingUp } from 'lucide-react'
 type ConversionResult = ExchangeRate & { amount: number; convertedAmount: number }
 
 function CurrencyConverterPage() {
-  const [amount, setAmount] = useState('100')
+  const [amount, setAmount] = useState('100000')
   const [fromCurrency, setFromCurrency] = useState(demoUser.preferredCurrency)
   const [toCurrency, setToCurrency] = useState(demoUser.preferredCurrency === 'USD' ? 'EUR' : 'USD')
   const [result, setResult] = useState<ConversionResult | null>(null)
